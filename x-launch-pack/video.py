@@ -8,6 +8,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 W,H,FPS=1920,1080,60
 INK=(8,10,9); ACC=(122,43,255); FG=(238,242,238); MUT=(139,148,142); WHITE=(246,248,244)
 F=lambda s: ImageFont.truetype("fonts/tight.ttf", s); FI=lambda s: ImageFont.truetype("fonts/inter.ttf", s); FS=lambda s: ImageFont.truetype("fonts/inter-sb.ttf", s)
+PFP=Image.open('img/pfp.png').convert('RGB')
 ease=lambda t: 1-(1-max(0,min(1,t)))**3
 
 def wmark(d,cx,cy,s,c=ACC,w=None):  # eclipse: dark disc, bitten by the accent
@@ -106,7 +107,7 @@ def logo(sub):
     def f(p):
         im=Image.new("RGB",(W,H),INK); g=Image.new("RGB",(W,H),INK); gd=ImageDraw.Draw(g)
         r=260*ease(p*1.5); gd.ellipse([W/2-r,H/2-80-r,W/2+r,H/2-80+r],fill=(60,20,130)); im=g.filter(ImageFilter.GaussianBlur(120))
-        d=ImageDraw.Draw(im); wmark(d,W/2,H/2-90,10*ease(p*2)+0.01,ACC)
+        d=ImageDraw.Draw(im); sz=max(2,int(300*ease(p*2))); pf=PFP.resize((sz,sz),Image.LANCZOS); im.paste(pf,(int(W/2-sz/2),int(H/2-90-sz/2)))
         if p>0.3:
             fo=F(110); t="SHADOW"[:max(1,int(6*(p-0.3)*6))]; d.text(((W-d.textlength("SHADOW",font=fo))/2,H/2+60),t,font=fo,fill=FG)
         if p>0.5: fo=FI(34); d.text(((W-d.textlength(sub,font=fo))/2,H/2+210),sub,font=fo,fill=MUT)
