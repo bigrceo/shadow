@@ -138,3 +138,17 @@ header.top{z-index:20}main,footer[data-site]{position:relative;z-index:1}
 .step{background:rgba(12,10,19,.85);border:1px solid var(--line-2)}.step b{border-radius:0}
 .pool{background:rgba(12,10,19,.85);border:1px solid var(--line-2)}
 .btn{border-radius:0}.chip{border-radius:0}
+/* ---- v4: the mark is the system — disc + 45° cast shadow ---- */
+.hero{position:relative;overflow:hidden}
+.motif{position:absolute;z-index:0;width:min(1100px,120vw);left:50%;top:50%;transform:translate(-58%,-56%);pointer-events:none;overflow:visible;animation:motif 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes motif{from{opacity:0;transform:translate(-58%,-52%) scale(.96)}}
+.hero>*:not(.motif){position:relative;z-index:1}
+.chip b{color:var(--ink);font-family:'Space Grotesk'}
+.step b.mk{position:relative;width:40px;height:40px;background:none;overflow:visible}
+.step b.mk:before{content:"";position:absolute;left:12px;top:14px;width:30px;height:16px;background:linear-gradient(90deg,rgba(122,43,255,.55),rgba(122,43,255,0));transform-origin:0 50%;transform:rotate(45deg)}
+.step b.mk:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--signal)}
+.step b.mk span{position:relative;z-index:1;color:#fff}
+.step{overflow:hidden}
+/* section titles carry a small mark */
+h2[data-cipher]:before{content:"";display:block;width:22px;height:22px;margin-bottom:22px;background:url(/favicon.svg?v=2) center/contain no-repeat}
+.close h2:before{margin:0 auto 22px}

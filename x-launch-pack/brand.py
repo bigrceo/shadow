@@ -21,7 +21,6 @@ def card(d,x0,y0,x1,y1,s=1):
 W,H=1500,500; im=Image.new("RGB",(W,H),ACC); d=ImageDraw.Draw(im)
 d.text((470,120),"Your next trade",font=F("tight",70),fill=(255,255,255))
 d.text((470,200),"won't be tracked.",font=F("tight",70),fill=INK)
-d.text((472,300),"Private perps on HyperCore. USDC from Elysium.",font=F("inter",23),fill=(235,225,255))
 card(d,1040,70,1450,420); im.save("img/x-banner.png")
 W,H=1200,630; im=Image.new("RGB",(W,H),ACC); d=ImageDraw.Draw(im)
 d.text((60,150),"Your Hyperliquid",font=F("tight",64),fill=(255,255,255)); d.text((60,224),"wallet is public.",font=F("tight",64),fill=(255,255,255))

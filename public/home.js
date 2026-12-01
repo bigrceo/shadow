@@ -6,6 +6,7 @@ async function feed(){
   $('whales').innerHTML=w.slice(0,12).map(p=>`<tr><td class="side" style="--c:var(--${p.side==='LONG'?'up':'down'})"><a class="addr" href="${hd(p.user)}" target="_blank" rel="noopener">${short(p.user)}</a></td><td><span class="tag ${p.side==='LONG'?'up':'down'}">${p.side}</span>${p.coin} ${p.lev?p.lev+'x':''}</td><td class="r sz" style="--c:var(--${p.side==='LONG'?'up':'down'})"><i style="width:${Math.max(6,p.ntl/mx*100)}%"></i>${usd(p.ntl)}</td><td class="r hide-s down">${px(p.liq)}</td><td class="r ${p.upnl>=0?'up':'down'}">${usd(p.upnl)}</td></tr>`).join('');
   const top=w[0];if(top){$('tw-addr').textContent=top.user;$('tw-pos').textContent=`${top.side} ${top.coin} · ${usd(top.ntl)} · ${top.lev||'?'}x`;$('tw-liq').textContent=top.liq?'$'+px(top.liq):'none (fully margined)';}
   $('marq').innerHTML=[...w,...w].map(p=>`<span><b>${short(p.user)}</b> ${p.side} ${p.coin} ${usd(p.ntl)} · liq <span class="down">${px(p.liq)}</span></span>`).join('');
+  $('chipN').textContent=w.length;
   const tot=w.reduce((s,p)=>s+p.ntl,0);
   $('proof').innerHTML=`<b>${usd(tot)}</b> in whale perps readable right now by anyone, <b>${w.length}</b> positions over $1M. Pulled live from HyperCore.`;
 }
