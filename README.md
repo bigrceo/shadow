@@ -7,7 +7,7 @@ Trade Hyperliquid perps from accounts nobody can link to you.
 - `public/` — site (desk-ux). Brand in `public/brand.js` only.
 - `scripts/set-ca.sh 0x…` — writes the CA, redeploys, pushes.
 
-Live: https://shadow.qubit-web.workers.dev
+Live: https://shadowhl.xyz
 
 ## Elysium mainnet (01/12/2026)
 | | |

@@ -138,7 +138,7 @@ OPENER=[(1.1,giant("TRACKED.")),(1.4,typed(True,"your wallet is ","public")),(2.
  (1.1,giant("UNLINKED.",INK,ACC,520)),(1.5,typed(True,"trade perps on ","HyperCore")),(2.2,logo("private perps on Elysium"))]
 LIVE=[(0.9,giant("WE ARE",INK,FG,520)),(1.0,giant("LIVE.",ACC,FG,700)),(1.4,typed(True,"private perps on ","Elysium")),
  (2.2,ticket("Shield USDC · ShadowPool · Elysium","Fresh HyperCore account funded",1000.00,"USDC, unlinked from your wallet","Trade")),
- (1.1,giant("TRADE",INK,FG,520)),(1.3,typed(False,"without being ","tracked")),(2.2,logo("shadow.qubit-web.workers.dev"))]
+ (1.1,giant("TRADE",INK,FG,520)),(1.3,typed(False,"without being ","tracked")),(2.2,logo("shadowhl.xyz"))]
 which=sys.argv[1] if len(sys.argv)>1 else "both"
 os.makedirs("video",exist_ok=True)
 if which in ("opener","both"): render(OPENER,"video/opener.mp4")

@@ -1,6 +1,6 @@
 # SHADOW — pack X
 
-Site : https://shadow.qubit-web.workers.dev (shadowhl.xyz libre, pas encore acheté → URL workers dans TOUS les textes).
+Site : https://shadowhl.xyz (shadowhl.xyz libre, pas encore acheté → URL workers dans TOUS les textes).
 
 ## Ton
 Une phrase par ligne. Minuscules OK. Pas d'exclamation, pas de fusée.
@@ -13,7 +13,7 @@ Mots bannis : holders, buys, creator, coin, anonymous, untraceable, mixer, torna
 | Nom | SHADOW |
 | Handle | @shadowhl_xyz (secours @shadowperps, @shadow_hl) |
 | Bio | Your Hyperliquid wallet is public. Your next trade won't be. Private perps on HyperCore, USDC from Elysium. (104 car.) |
-| Lien | shadow.qubit-web.workers.dev |
+| Lien | shadowhl.xyz |
 | Avatar | img/pfp.png (éclipse noire sur violet #7A2BFF) |
 | Bannière | img/x-banner.png (sans logo ni nom) |
 | Épinglé | post 1 |
@@ -24,7 +24,7 @@ every add, every size, your liquidation level.
 trackers read it live. then someone pushes price to it.
 
 trade perps from a fresh HyperCore account nobody can tie to you.
-shadow.qubit-web.workers.dev
+shadowhl.xyz
 
 ## Post 2 — aux whales chassées (citer le post 1, image : capture de la section « One real hunt » du site)
 0xf78c…c581.

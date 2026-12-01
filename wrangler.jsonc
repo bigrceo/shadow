@@ -3,5 +3,6 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "drop-trailing-slash" },
+  "routes": [{ "pattern": "shadowhl.xyz", "custom_domain": true }, { "pattern": "www.shadowhl.xyz", "custom_domain": true }],
   "observability": { "enabled": true }
 }
