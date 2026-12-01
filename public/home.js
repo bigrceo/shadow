@@ -2,7 +2,8 @@ import {usd,px,short,ago,hd,tx,api} from '/ui.js';
 const $=id=>document.getElementById(id);
 async function feed(){
   const w=await api('/api/whales','whales');
-  $('whales').innerHTML=w.slice(0,12).map(p=>`<tr><td><a class="addr" href="${hd(p.user)}" target="_blank" rel="noopener">${short(p.user)}</a></td><td><span class="${p.side==='LONG'?'up':'down'}">${p.side}</span> ${p.coin} ${p.lev?p.lev+'x':''}</td><td class="r">${usd(p.ntl)}</td><td class="r hide-s down">${px(p.liq)}</td><td class="r ${p.upnl>=0?'up':'down'}">${usd(p.upnl)}</td></tr>`).join('');
+  const mx=Math.max(...w.map(p=>p.ntl));
+  $('whales').innerHTML=w.slice(0,12).map(p=>`<tr><td class="side" style="--c:var(--${p.side==='LONG'?'up':'down'})"><a class="addr" href="${hd(p.user)}" target="_blank" rel="noopener">${short(p.user)}</a></td><td><span class="tag ${p.side==='LONG'?'up':'down'}">${p.side}</span>${p.coin} ${p.lev?p.lev+'x':''}</td><td class="r sz" style="--c:var(--${p.side==='LONG'?'up':'down'})"><i style="width:${Math.max(6,p.ntl/mx*100)}%"></i>${usd(p.ntl)}</td><td class="r hide-s down">${px(p.liq)}</td><td class="r ${p.upnl>=0?'up':'down'}">${usd(p.upnl)}</td></tr>`).join('');
   const top=w[0];if(top){$('tw-addr').textContent=top.user;$('tw-pos').textContent=`${top.side} ${top.coin} · ${usd(top.ntl)} · ${top.lev||'?'}x`;$('tw-liq').textContent=top.liq?'$'+px(top.liq):'none (fully margined)';}
   $('marq').innerHTML=[...w,...w].map(p=>`<span><b>${short(p.user)}</b> ${p.side} ${p.coin} ${usd(p.ntl)} · liq <span class="down">${px(p.liq)}</span></span>`).join('');
   const tot=w.reduce((s,p)=>s+p.ntl,0);
@@ -10,7 +11,8 @@ async function feed(){
 }
 async function liqs(){
   const l=await api('/api/liquidations','liquidations');
-  $('liqs').innerHTML=l.slice(0,12).map(e=>`<tr><td><a class="addr" href="${hd(e.user)}" target="_blank" rel="noopener">${short(e.user)}</a></td><td>${e.coin}</td><td class="r"><a href="${tx(e.hash)}" target="_blank" rel="noopener">${usd(e.ntl)}</a></td><td class="r down">${usd(e.pnl)}</td><td class="r hide-s">${ago(e.time)}</td></tr>`).join('');
+  const ml=Math.max(...l.map(e=>e.ntl));
+  $('liqs').innerHTML=l.slice(0,12).map(e=>`<tr><td class="side" style="--c:var(--down)"><a class="addr" href="${hd(e.user)}" target="_blank" rel="noopener">${short(e.user)}</a></td><td>${e.coin}</td><td class="r sz" style="--c:var(--down)"><i style="width:${Math.max(6,e.ntl/ml*100)}%"></i><a href="${tx(e.hash)}" target="_blank" rel="noopener">${usd(e.ntl)}</a></td><td class="r down">${usd(e.pnl)}</td><td class="r hide-s">${ago(e.time)}</td></tr>`).join('');
 }
 async function hunt(){
   const c=await api('/api/case','caseFile');if(!c)return;

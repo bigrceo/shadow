@@ -102,3 +102,39 @@ table.feed{width:100%;border-collapse:collapse;font-size:14px;font-variant-numer
 @media(max-width:900px){.two,.vs,.frame .cols{grid-template-columns:1fr}.frame .col+.col{border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:1fr 1fr}.pools{grid-template-columns:1fr}.nav{display:none}}
 @media(max-width:560px){.steps{grid-template-columns:1fr}.hr [data-social]{display:none}.hero{padding-top:64px}.slab{padding:76px 0 calc(76px + var(--lip))}.stats{gap:30px}.vs>div{padding:20px}.feed .hide-s{display:none}.feed td,.feed th{padding-left:14px;padding-right:14px}.tl li{grid-template-columns:48px 1fr auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rd:after{display:none}.rv{opacity:1;transform:none}}
+/* ---- v3: COREHUD surface + terminal panels (no blur, no rounded cards) ---- */
+.motion-surface{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header.top{z-index:20}main,footer[data-site]{position:relative;z-index:1}
+.hero:before,.close:before{display:none}
+.slab.dark,.slab.deep{background:rgba(8,7,13,.55)}
+.slab+.slab,.slab+footer{border-radius:0;margin-top:0;border-top:1px solid var(--line)}
+.slab{padding:96px 0}
+/* hero fills the first screen, centered both ways */
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;text-align:center}
+.hero h1,.hero .sub{margin-left:auto;margin-right:auto}
+.hero .sub{text-wrap:balance}
+.below{max-width:1100px;margin:0 auto;padding:0 20px 24px;position:relative;z-index:1}
+.frame{margin:0 auto;border-radius:0;box-shadow:none;background:rgba(15,13,23,.88);border:1px solid var(--line-2);position:relative}
+.frame:before,.frame:after{content:"";position:absolute;width:44px;height:44px;border:0 solid var(--signal);animation:lock 2.4s cubic-bezier(.2,.7,.2,1) infinite alternate}
+.frame:before{left:-9px;top:-9px;border-width:5px 0 0 5px}.frame:after{right:-9px;bottom:-9px;border-width:0 5px 5px 0;animation-name:lock2}
+@keyframes lock{from{transform:translate(-8px,-8px)}to{transform:none}}@keyframes lock2{from{transform:translate(8px,8px)}to{transform:none}}
+.frame .col+.col{background:rgba(122,43,255,.06)}
+.marq{background:rgba(8,7,13,.8);position:relative;z-index:1;margin-top:56px}
+/* terminal panels */
+.card,.step,.pool,.vs>div{border-radius:0}
+.card{background:rgba(12,10,19,.9);border:1px solid var(--line-2);padding:0}
+.card h3{display:flex;align-items:center;gap:10px;margin:0;padding:13px 16px;border-bottom:1px solid var(--line-2);font:600 13px 'Space Grotesk';letter-spacing:.3px}
+.card h3:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal);animation:blink 1.6s infinite}
+.card h3 em{margin-left:auto;font-style:normal;font-weight:500;color:var(--muted-2);font-size:12px}
+@keyframes blink{50%{opacity:.25}}
+.feed{font-size:13px}
+.feed th{font:600 11px 'Space Grotesk';letter-spacing:.6px;text-transform:uppercase;color:var(--muted-2);padding:9px 16px;background:rgba(255,255,255,.015)}
+.feed td{padding:9px 16px;font-family:'Space Grotesk';font-weight:500;border-bottom:1px solid rgba(46,39,70,.55);position:relative}
+.feed tbody tr:hover{background:rgba(122,43,255,.1)}
+.feed td.side{padding-left:16px}.feed td.side:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--c,var(--muted))}
+.feed .sz{position:relative;z-index:0}.feed .sz i{position:absolute;right:0;top:50%;height:16px;transform:translateY(-50%);background:var(--c,rgba(122,43,255,.3));opacity:.22;z-index:-1}
+.tag{display:inline-block;font:700 11px 'Space Grotesk';letter-spacing:.4px;margin-right:6px}
+.vs .them{border:1px solid var(--line)}.slab.bone .vs .them{background:#fff}
+.step{background:rgba(12,10,19,.85);border:1px solid var(--line-2)}.step b{border-radius:0}
+.pool{background:rgba(12,10,19,.85);border:1px solid var(--line-2)}
+.btn{border-radius:0}.chip{border-radius:0}
