@@ -8,3 +8,4 @@ const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)c
 for(const el of document.querySelectorAll('.rv,[data-cipher]'))io.observe(el);
 setTimeout(()=>{for(const el of document.querySelectorAll('.rv:not(.in)'))el.classList.add('in')},1800);
 setTimeout(()=>{for(const [n,t] of ORIG)n.nodeValue=t},4000);
+setTimeout(()=>{for(const el of document.querySelectorAll('.rd'))el.classList.add('done')},2600);

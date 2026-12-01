@@ -150,3 +150,5 @@ header.top{z-index:20}main,footer[data-site]{position:relative;z-index:1}
 .step b.mk span{position:relative;z-index:1;color:#fff}
 .step{overflow:hidden}
 
+
+.rd.done:after{display:none}
