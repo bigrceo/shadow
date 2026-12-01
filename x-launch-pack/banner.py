@@ -8,11 +8,6 @@ S=2; W,H=1500*S,500*S
 im=Image.new("RGB",(W,H),INK); d=ImageDraw.Draw(im)
 for x in range(0,W,40*S): d.line([(x,0),(x,H)],fill=LINE,width=S)
 for y in range(0,H,40*S): d.line([(0,y),(W,y)],fill=LINE,width=S)
-# oversized dim mark top-left (disc + 45deg cast shadow), like COREHUD's corner mark
-k=4.2*S; ox,oy=-40*S,-60*S
-P=lambda a,b:(ox+a*k,oy+b*k)
-d.polygon([P(19.5,39.4),P(41.4,17.5),P(78,54),P(56,76)],fill=(20,12,40))
-d.ellipse([P(14.5,12.5),P(45.5,43.5)],fill=(34,20,66))
 # headline
 d.text((400*S,160*S),"Trade Hyperliquid",font=F("grotesk",56*S),fill=FG)
 d.text((400*S,230*S),"without being tracked.",font=F("grotesk",56*S),fill=VL)
