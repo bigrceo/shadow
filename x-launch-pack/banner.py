@@ -6,8 +6,13 @@ INK=(8,7,13); SIG=(122,43,255); VL=(169,139,255); FG=(243,241,250); LINE=(26,21,
 F=lambda n,s: ImageFont.truetype(f"fonts/{n}.ttf", s)
 S=2; W,H=1500*S,500*S
 im=Image.new("RGB",(W,H),INK); d=ImageDraw.Draw(im)
-for x in range(0,W,40*S): d.line([(x,0),(x,H)],fill=LINE,width=S)
-for y in range(0,H,40*S): d.line([(0,y),(W,y)],fill=LINE,width=S)
+# dot-matrix surface, as on the site: small square dots, brighter around a soft violet glow
+import math
+gx,gy=1150*S,250*S
+for y in range(3*S,H,5*S):
+    for x in range(3*S,W,5*S):
+        e=0.22+0.55/(1+((x-gx)/(520*S))**2+((y-gy)/(330*S))**2)
+        d.rectangle([x,y,x+S,y+S],fill=tuple(int(INK[i]+(c-INK[i])*e) for i,c in enumerate((118,74,226))))
 # headline
 d.text((400*S,160*S),"Trade Hyperliquid",font=F("grotesk",56*S),fill=FG)
 d.text((400*S,230*S),"without being tracked.",font=F("grotesk",56*S),fill=VL)
