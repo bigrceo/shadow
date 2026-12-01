@@ -9,7 +9,7 @@ window.BRAND={
   ca:'', /* set by scripts/set-ca.sh */
   chain:'elysium'
 };
-window.BRAND.logo='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="currentColor"/><circle cx="30" cy="34" r="20" fill="#08060F"/><circle cx="40" cy="26" r="17" fill="currentColor"/></svg>';
+window.BRAND.logo='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M19.5 39.4 41.4 17.5 64 40.1V64H44.1Z" fill="#3A0FA8"/><circle cx="30" cy="28" r="15.5" fill="#08060F"/></svg>';
 (()=>{const b=window.BRAND,d=document;
 const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.5h2L6.5 3.2H4.3z"/></svg>';
 const GI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>';

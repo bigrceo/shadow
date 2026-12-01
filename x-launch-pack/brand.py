@@ -4,10 +4,10 @@ import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ACC=(122,43,255); INK=(8,6,15); FG=(236,232,247); MUT=(142,134,166); LINE=(35,28,58); CARD=(14,11,25); RED=(255,74,94)
 F=lambda n,s: ImageFont.truetype(f"fonts/{n}.ttf", s)
-def avatar(size,path):
-    S=size*4; im=Image.new("RGB",(S,S),ACC); d=ImageDraw.Draw(im); k=S/64
-    d.ellipse([10*k,14*k,50*k,54*k],fill=INK); d.ellipse([23*k,9*k,57*k,43*k],fill=ACC)
-    im.resize((size,size),Image.LANCZOS).save(path)
+def avatar(size,path):  # disc + hard cast shadow on the violet tile (same as public/favicon.svg)
+    S=size*4; k=S/64; im=Image.new("RGB",(S,S),ACC); d=ImageDraw.Draw(im)
+    d.polygon([(19.5*k,39.4*k),(41.4*k,17.5*k),(64*k,40.1*k),(64*k,64*k),(44.1*k,64*k)],fill=(58,15,168))
+    d.ellipse([14.5*k,12.5*k,45.5*k,43.5*k],fill=INK); im.resize((size,size),Image.LANCZOS).save(path)
 avatar(1024,"img/pfp.png"); avatar(48,"shots/pfp-48.png")
 def card(d,x0,y0,x1,y1,s=1):
     d.rectangle([x0,y0,x1,y1],fill=CARD,outline=LINE)
