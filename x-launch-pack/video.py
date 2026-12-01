@@ -82,7 +82,9 @@ def ticket(title,label,target,unit,btn):
         d.text((x0+48,y0+44),title,font=FS(30),fill=(30,34,32))
         d.text((x0+48,y0+120),label,font=FI(28),fill=(120,128,122))
         v=target*ease((p-0.15)/0.55)
-        d.text((x0+44,y0+165),f"${v:,.2f}",font=F(150),fill=(12,14,13))
+        fs=150
+        while d.textlength(f"${target:,.2f}",font=F(fs))>cw-96: fs-=4
+        d.text((x0+44,y0+165+(150-fs)//2),f"${v:,.2f}",font=F(fs),fill=(12,14,13))
         d.text((x0+52,y0+335),unit,font=FI(28),fill=(120,128,122))
         bx=[x0+48,y0+410,x0+cw-48,y0+474]; pressed=0.72<p<0.8
         d.rounded_rectangle(bx,16,fill=(90,25,210) if pressed else ACC)
