@@ -6,7 +6,7 @@ window.BRAND={
   accent:'#7A2BFF',
   x:'https://x.com/shadowhl_xyz',
   github:'https://github.com/bigrceo/shadow',
-  ca:'', /* set by scripts/set-ca.sh */
+  ca:'0x0b91261801c90353388a165833a4452e91478f66', /* set by scripts/set-ca.sh */
   chain:'elysium'
 };
 window.BRAND.logo='<img class="logo mark" src="/mark.svg?v=2" alt="" width="62" height="34">';
